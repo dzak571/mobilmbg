@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #070E1A;
+  --navy-900: #0F1F36;
+  --navy-800: #172B4D;
+  --navy-700: #1E3A5F;
+  --brand-500: #3B82F6;
+  --gold-500: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--navy-950);
+  color: #F1F5F9;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Typography baseline for better responsive text rendering */
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Base typographic defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+p {
+  line-height: 1.6;
+}
+
+label {
+  line-height: 1.4;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F1F36;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E3A5F;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(30, 58, 95, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(7, 14, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #60A5FA, #F59E0B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #93C5FD, #3B82F6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg active:scale-95;
+}
+.btn-primary:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.25);
+}
+
+.btn-secondary {
+  @apply glass border border-white/10 hover:border-brand-500/50 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:bg-brand-500/10 active:scale-95;
+}
+
+.btn-gold {
+  @apply bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg active:scale-95;
+}
+.btn-gold:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 30px rgba(245, 158, 11, 0.25);
+}
+
+/* Input styles */
+.input-dark {
+  @apply bg-navy-900 border border-white/10 focus:border-brand-500 text-white placeholder-slate-500 rounded-xl px-4 py-3 w-full outline-none transition-all duration-300 focus:ring-2 focus:ring-brand-500/20;
+}
+
+/* Badge styles */
+.badge-available {
+  @apply inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20;
+}
+
+.badge-unavailable {
+  @apply inline-flex items-center gap-1 bg-red-500/15 text-red-400 text-xs font-semibold px-3 py-1 rounded-full border border-red-500/20;
+}
+
+/* Shimmer loading animation */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 58, 95, 0.3) 0%,
+    rgba(59, 130, 246, 0.1) 50%,
+    rgba(30, 58, 95, 0.3) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Section styling */
+.section-title {
+  @apply text-3xl md:text-4xl font-bold text-white mb-3;
+  line-height: 1.15;
+}
+
+.section-subtitle {
+  @apply text-slate-400 text-lg mb-12;
+}
+
+/* Hero gradient overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to right,
+    rgba(7, 14, 26, 0.95) 0%,
+    rgba(15, 31, 54, 0.8) 50%,
+    rgba(7, 14, 26, 0.4) 100%
+  );
+}
+
+/* Stat card glow */
+.stat-glow-blue {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.12);
+}
+.stat-glow-gold {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.12);
+}
+.stat-glow-green {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.12);
+}
+
+/* Page transitions */
+.page-enter {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
