@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     console.log('[LOGIN DEBUG]', {
       email: user.email,
       role: user.role,
-      passwordHash: user.password?.slice(0, 30),
+      passwordHash: user.password.slice(0, 30),
       isMatch,
     })
 
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
           debug: {
             email: user.email,
             role: user.role,
-            passwordHashPrefix: user.password?.slice(0, 30) || null,
+            passwordHashPrefix: user.password.slice(0, 30) || null,
             isMatch,
           },
         },
