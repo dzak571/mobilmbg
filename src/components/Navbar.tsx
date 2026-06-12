@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -26,6 +26,7 @@ export default function Navbar() {
   const [loading, setLoading] = useState(true)
   const pathname = usePathname()
   const router = useRouter()
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -36,6 +37,19 @@ export default function Navbar() {
   useEffect(() => {
     fetchUser()
   }, [pathname])
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false)
+      }
+    }
+    if (dropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [dropdownOpen])
 
   const fetchUser = async () => {
     try {
@@ -90,8 +104,7 @@ export default function Navbar() {
               <FaCar className="text-white text-lg" />
             </div>
             <div>
-              <span className="text-white font-bold text-xl leading-none">Drive</span>
-              <span className="text-brand-400 font-bold text-xl leading-none">Easy</span>
+              <span className="text-white font-bold text-xl leading-none">Deli Premier Car Rental</span>
             </div>
           </Link>
 
@@ -116,7 +129,7 @@ export default function Navbar() {
             {loading ? (
               <div className="w-8 h-8 rounded-full bg-white/10 shimmer" />
             ) : user ? (
-              <div className="relative">
+              <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   className="flex items-center gap-2 glass border border-white/10 hover:border-brand-500/40 px-3 py-2 rounded-xl transition-all duration-300"
@@ -239,6 +252,9 @@ export default function Navbar() {
                         Dashboard Admin
                       </Link>
                     )}
+                    <Link href="/profile" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-slate-300 hover:text-white hover:bg-white/5 rounded-xl text-sm">
+                      Profil Saya
+                    </Link>
                     <button onClick={() => { handleLogout(); setIsOpen(false) }} className="w-full text-left px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-xl text-sm">
                       Keluar
                     </button>

@@ -10,13 +10,13 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'DriveEasy – Rental Mobil Premium Indonesia',
+  title: 'Deli Premier Car Rental – Rental Mobil Premium Indonesia',
   description:
     'Sewa mobil premium dengan mudah dan terpercaya. Pilihan lengkap dari MPV, SUV, hingga kelas eksekutif. Harga terbaik, armada terawat, pelayanan 24 jam.',
   keywords: 'rental mobil, sewa mobil, rental mobil indonesia, sewa mobil murah, rental mobil jakarta',
-  authors: [{ name: 'DriveEasy' }],
+  authors: [{ name: 'Deli Premier Car Rental' }],
   openGraph: {
-    title: 'DriveEasy – Rental Mobil Premium Indonesia',
+    title: 'Deli Premier Car Rental – Rental Mobil Premium Indonesia',
     description: 'Sewa mobil premium dengan mudah dan terpercaya di seluruh Indonesia.',
     type: 'website',
   },

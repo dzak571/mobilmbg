@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { FiPhone, FiMail, FiMapPin, FiInstagram, FiFacebook, FiTwitter } from 'react-icons/fi'
 import { FaCar } from 'react-icons/fa'
@@ -20,7 +19,7 @@ export default function Footer() {
                 <FaCar className="text-white text-lg" />
               </div>
               <span className="text-white font-bold text-xl">
-                Drive<span className="text-brand-400">Easy</span>
+                Deli Premier Car Rental
               </span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-5">
@@ -97,19 +96,19 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <FiMapPin className="text-brand-400 mt-0.5 flex-shrink-0" size={15} />
                 <span className="text-slate-400 text-sm leading-relaxed">
-                  Jl. Sudirman No. 45, Jakarta Pusat, DKI Jakarta 10220
+                  Jl. Balai Kota No. 1, Kesawan, Medan Barat, Kota Medan, Sumatera Utara 20111
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <FiPhone className="text-brand-400 flex-shrink-0" size={15} />
-                <a href="tel:+6282100000000" className="text-slate-400 hover:text-brand-400 text-sm transition-colors">
-                  +62 821-0000-0000
+                <a href="tel:+6282183081067" className="text-slate-400 hover:text-brand-400 text-sm transition-colors">
+                  +62 821-8308-1067
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <FiMail className="text-brand-400 flex-shrink-0" size={15} />
-                <a href="mailto:hello@driveeasy.id" className="text-slate-400 hover:text-brand-400 text-sm transition-colors">
-                  hello@driveeasy.id
+                <a href="mailto:DeliPremierCar@gmail.com" className="text-slate-400 hover:text-brand-400 text-sm transition-colors">
+                  DeliPremierCar@gmail.com
                 </a>
               </li>
             </ul>
@@ -123,7 +122,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm text-center sm:text-left">
-            © {new Date().getFullYear()} DriveEasy. Semua hak dilindungi undang-undang.
+            © {new Date().getFullYear()} Deli Premier Car Rental. Semua hak dilindungi undang-undang.
           </p>
           <div className="flex items-center gap-4">
             <span className="text-slate-600 text-xs">Metode Pembayaran:</span>

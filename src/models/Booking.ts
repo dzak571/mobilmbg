@@ -8,6 +8,8 @@ export interface IBookingDocument extends Document {
   totalPrice: number
   status: 'pending' | 'confirmed' | 'active' | 'completed' | 'cancelled'
   notes?: string
+  phoneNumber: string
+  deliveryAddress: string
   createdAt: Date
   updatedAt: Date
 }
@@ -44,6 +46,16 @@ const BookingSchema = new Schema<IBookingDocument>(
     },
     notes: {
       type: String,
+      trim: true,
+    },
+    phoneNumber: {
+      type: String,
+      required: [true, 'Nomor telepon wajib diisi'],
+      trim: true,
+    },
+    deliveryAddress: {
+      type: String,
+      required: [true, 'Alamat pengantaran wajib diisi'],
       trim: true,
     },
   },

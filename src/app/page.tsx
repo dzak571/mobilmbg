@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar'
 import HeroSection from '@/components/HeroSection'
+import ContactSection from '@/components/ContactSection'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import { FiArrowRight, FiCheckCircle, FiSearch, FiCalendar, FiKey } from 'react-icons/fi'
@@ -57,7 +58,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-brand-400 text-sm font-semibold uppercase tracking-widest mb-3 block">Keunggulan Kami</span>
-            <h2 className="section-title">Mengapa Memilih DriveEasy?</h2>
+            <h2 className="section-title">Mengapa Memilih Deli Premier Car Rental?</h2>
             <p className="section-subtitle max-w-2xl mx-auto">
               Kami hadir untuk memberikan pengalaman rental mobil yang mudah, aman, dan menyenangkan di seluruh Indonesia.
             </p>
@@ -164,6 +165,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ContactSection />
 
       <Footer />
     </div>

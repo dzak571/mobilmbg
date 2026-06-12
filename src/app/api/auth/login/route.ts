@@ -1,22 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { z } from 'zod'
 import connectDB from '@/lib/mongodb'
 import User from '@/models/User'
-import { signToken, setAuthCookie } from '@/lib/auth'
+import { signToken } from '@/lib/auth'
+
+const LoginSchema = z.object({
+  email: z.string().trim().email('Format email tidak valid'),
+  password: z.string().min(6, 'Password minimal 6 karakter'),
+})
 
 export async function POST(req: NextRequest) {
   try {
     await connectDB()
-    const { email, password } = await req.json()
 
-    if (!email || !password) {
+    const body = await req.json().catch(() => null)
+    const parsed = LoginSchema.safeParse(body)
+
+    if (!parsed.success) {
       return NextResponse.json(
-        { success: false, message: 'Email dan password wajib diisi' },
+        { success: false, message: 'Email atau password salah' },
         { status: 400 }
       )
     }
 
-    const user = await User.findOne({ email: email.toLowerCase() }).select('+password')
+    const { email, password } = parsed.data
+    const normalizedEmail = email.toLowerCase()
+
+    const user = await User.findOne({ email: normalizedEmail }).select('+password')
     if (!user) {
+      // Generic message to prevent user enumeration
       return NextResponse.json(
         { success: false, message: 'Email atau password salah' },
         { status: 401 }
@@ -24,26 +36,10 @@ export async function POST(req: NextRequest) {
     }
 
     const isMatch = await user.comparePassword(password)
-
-    console.log('[LOGIN DEBUG]', {
-      email: user.email,
-      role: user.role,
-      passwordHash: user.password.slice(0, 30),
-      isMatch,
-    })
-
     if (!isMatch) {
+      // Generic message to prevent user enumeration
       return NextResponse.json(
-        {
-          success: false,
-          message: 'Email atau password salah',
-          debug: {
-            email: user.email,
-            role: user.role,
-            passwordHashPrefix: user.password.slice(0, 30) || null,
-            isMatch,
-          },
-        },
+        { success: false, message: 'Email atau password salah' },
         { status: 401 }
       )
     }
@@ -69,7 +65,9 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    response.cookies.set('auth_token', token, {
+    response.cookies.set({
+      name: 'auth_token',
+      value: token,
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
@@ -79,6 +77,7 @@ export async function POST(req: NextRequest) {
 
     return response
   } catch (error) {
+    // Avoid leaking sensitive details to client
     console.error('Login error:', error)
     return NextResponse.json(
       { success: false, message: 'Terjadi kesalahan server' },

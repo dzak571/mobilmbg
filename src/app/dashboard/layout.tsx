@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { FiUsers, FiCalendar, FiDollarSign, FiLogOut, FiGrid, FiList, FiMenu, FiX } from 'react-icons/fi'
@@ -21,6 +21,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [user, setUser] = useState<IUser | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const router = useRouter()
+  const pathname = usePathname()
 
   useEffect(() => {
     axios.get('/api/auth/me')
@@ -65,7 +66,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex items-center justify-center">
               <FaCar className="text-white text-sm" />
             </div>
-            <span className="text-white font-bold">Drive<span className="text-brand-400">Easy</span></span>
+            <span className="text-white font-bold">Deli Premier Car Rental</span>
           </Link>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400 hover:text-white">
             <FiX size={18} />
@@ -89,17 +90,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Nav */}
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-          {navItems.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setSidebarOpen(false)}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200 text-sm font-medium"
-            >
-              <Icon size={17} className="text-brand-400 flex-shrink-0" />
-              {label}
-            </Link>
-          ))}
+          {navItems.map(({ href, label, icon: Icon }) => {
+            const isActive = href === '/dashboard'
+              ? pathname === '/dashboard'
+              : pathname.startsWith(href) && href !== '/cars'
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setSidebarOpen(false)}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'text-white bg-brand-600/20 border border-brand-500/30'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Icon size={17} className={`flex-shrink-0 ${isActive ? 'text-brand-400' : 'text-slate-400'}`} />
+                {label}
+              </Link>
+            )
+          })}
         </nav>
 
         {/* Logout */}
@@ -126,7 +136,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </button>
           <div>
             <h1 className="text-white font-bold text-lg leading-none">Admin Panel</h1>
-            <p className="text-slate-500 text-xs mt-0.5">DriveEasy Management System</p>
+            <p className="text-slate-500 text-xs mt-0.5">Deli Premier Car Rental Management System</p>
           </div>
         </header>
 

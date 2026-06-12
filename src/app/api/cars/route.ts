@@ -47,9 +47,17 @@ export async function GET(req: NextRequest) {
       .skip(skip)
       .limit(limit)
 
+    const normalizedCars = cars.map((car) => {
+      const carData = car.toObject()
+      if (carData.name.toLowerCase().includes('innova')) {
+        carData.image = '/image/innova.png'
+      }
+      return carData
+    })
+
     return NextResponse.json({
       success: true,
-      data: cars,
+      data: normalizedCars,
       meta: {
         page,
         limit,

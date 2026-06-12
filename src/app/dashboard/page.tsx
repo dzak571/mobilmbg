@@ -8,6 +8,7 @@ import axios from 'axios'
 import StatsCard from '@/components/StatsCard'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import { formatCurrency, formatDate } from '@/utils/formatCurrency'
+import { statusConfig } from '@/utils/statusConfig'
 import { IBooking } from '@/lib/types'
 
 interface StatsData {
@@ -21,13 +22,7 @@ interface StatsData {
   recentBookings: IBooking[]
 }
 
-const statusConfig: Record<string, { label: string; color: string }> = {
-  pending: { label: 'Menunggu', color: 'text-yellow-400 bg-yellow-400/10' },
-  confirmed: { label: 'Dikonfirmasi', color: 'text-brand-400 bg-brand-400/10' },
-  active: { label: 'Aktif', color: 'text-emerald-400 bg-emerald-400/10' },
-  completed: { label: 'Selesai', color: 'text-slate-400 bg-slate-400/10' },
-  cancelled: { label: 'Dibatalkan', color: 'text-red-400 bg-red-400/10' },
-}
+
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<StatsData | null>(null)
@@ -55,7 +50,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div>
         <h1 className="text-white font-black text-3xl mb-1">Dashboard</h1>
-        <p className="text-slate-400 text-sm">Ringkasan aktivitas DriveEasy hari ini</p>
+        <p className="text-slate-400 text-sm">Ringkasan aktivitas Deli Premier Car Rental hari ini</p>
       </div>
 
       {/* Stats Grid */}

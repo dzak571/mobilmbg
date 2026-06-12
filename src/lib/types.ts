@@ -34,6 +34,8 @@ export interface IBooking {
   totalPrice: number
   status: 'pending' | 'confirmed' | 'active' | 'completed' | 'cancelled'
   notes?: string
+  phoneNumber: string
+  deliveryAddress: string
   createdAt: string
   updatedAt: string
 }

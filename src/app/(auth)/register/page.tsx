@@ -81,23 +81,21 @@ export default function RegisterPage() {
             <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl flex items-center justify-center shadow-lg">
               <FaCar className="text-white text-xl" />
             </div>
-            <span className="text-white font-bold text-2xl">
-              Drive<span className="text-brand-400">Easy</span>
-            </span>
+            <span className="text-white font-bold text-2xl">Deli Premier Car Rental</span>
           </Link>
           <h1 className="text-white font-black text-3xl mb-2">Buat Akun Baru</h1>
           <p className="text-slate-400 text-sm">Daftar gratis dan mulai sewa mobil premium</p>
         </div>
 
-        <div className="glass border border-white/10 rounded-2xl p-8">
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="glass border border-slate-700/60 bg-slate-900/40 rounded-2xl p-8 shadow-2xl shadow-slate-950/30">
+          <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name */}
-            <div>
-              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="space-y-2">
+              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider">
                 Nama Lengkap
               </label>
               <div className="relative">
-                <FiUser className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 z-10" size={16} aria-hidden />
                 <input
                   id="register-name"
                   name="name"
@@ -105,19 +103,19 @@ export default function RegisterPage() {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="John Doe"
-                  className="input-dark pl-16"
+                  className="h-12 w-full rounded-xl border border-slate-700/60 bg-slate-900/40 pl-12 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 focus:bg-slate-800/80 transition-all duration-200"
                   required
                 />
               </div>
             </div>
 
             {/* Email */}
-            <div>
-              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="space-y-2">
+              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider">
                 Email
               </label>
               <div className="relative">
-                <FiMail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 z-10" size={16} aria-hidden />
                 <input
                   id="register-email"
                   name="email"
@@ -125,7 +123,7 @@ export default function RegisterPage() {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="email@contoh.com"
-                  className="input-dark pl-16"
+                  className="h-12 w-full rounded-xl border border-slate-700/60 bg-slate-900/40 pl-12 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 focus:bg-slate-800/80 transition-all duration-200"
                   autoComplete="email"
                   required
                 />
@@ -133,12 +131,12 @@ export default function RegisterPage() {
             </div>
 
             {/* Password */}
-            <div>
-              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="space-y-2">
+              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider">
                 Password
               </label>
               <div className="relative">
-                <FiLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 z-10" size={16} aria-hidden />
                 <input
                   id="register-password"
                   name="password"
@@ -146,24 +144,25 @@ export default function RegisterPage() {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="Minimal 6 karakter"
-                  className="input-dark pl-16 pr-14"
+                  className="h-12 w-full rounded-xl border border-slate-700/60 bg-slate-900/40 pl-12 pr-12 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 focus:bg-slate-800/80 transition-all duration-200"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+                  aria-label={showPass ? 'Sembunyikan password' : 'Tampilkan password'}
                 >
                   {showPass ? <FiEyeOff size={16} /> : <FiEye size={16} />}
                 </button>
               </div>
               {form.password && (
-                <div className="mt-2">
-                  <div className="flex gap-1 mb-1">
+                <div className="mt-3">
+                  <div className="flex gap-1.5 mb-2">
                     {[1, 2, 3, 4, 5].map((i) => (
                       <div
                         key={i}
-                        className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                        className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
                           i <= strength ? strengthColor[strength] : 'bg-white/10'
                         }`}
                       />
@@ -177,12 +176,12 @@ export default function RegisterPage() {
             </div>
 
             {/* Confirm Password */}
-            <div>
-              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="space-y-2">
+              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider">
                 Konfirmasi Password
               </label>
               <div className="relative">
-                <FiLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 z-10" size={16} aria-hidden />
                 <input
                   id="register-confirm-password"
                   name="confirmPassword"
@@ -190,17 +189,17 @@ export default function RegisterPage() {
                   value={form.confirmPassword}
                   onChange={handleChange}
                   placeholder="Ulangi password"
-                  className="input-dark pl-16 pr-14"
+                  className="h-12 w-full rounded-xl border border-slate-700/60 bg-slate-900/40 pl-12 pr-12 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 focus:bg-slate-800/80 transition-all duration-200"
                   required
                 />
                 {form.confirmPassword && form.password === form.confirmPassword && (
-                  <FiCheck className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-400" size={16} />
+                  <FiCheck className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-400" size={16} aria-hidden />
                 )}
               </div>
             </div>
 
             {/* Benefits */}
-            <div className="glass border border-brand-500/20 rounded-xl p-3 space-y-1.5">
+            <div className="glass border border-brand-500/20 rounded-xl p-4 space-y-2">
               {['Gratis mendaftar, tidak ada biaya', 'Akses ke semua armada premium', 'Riwayat booking tersimpan'].map((b) => (
                 <div key={b} className="flex items-center gap-2">
                   <FiCheck className="text-emerald-400 flex-shrink-0" size={13} />

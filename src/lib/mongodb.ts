@@ -1,24 +1,31 @@
 import mongoose from 'mongoose'
 
-const MONGODB_URI = process.env.MONGODB_URI!
+const MONGODB_URI = process.env.MONGODB_URI
 
 if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local')
 }
 
-interface MongooseCache {
+const mongoUri: string = MONGODB_URI
+
+type MongooseConnectionCache = {
   conn: typeof mongoose | null
   promise: Promise<typeof mongoose> | null
 }
 
-declare global {
-  var mongoose: MongooseCache | undefined
+type MongooseGlobal = typeof globalThis & {
+  mongoose?: MongooseConnectionCache
 }
 
-let cached: MongooseCache = global.mongoose || { conn: null, promise: null }
+const globalForMongoose = globalThis as MongooseGlobal
 
-if (!global.mongoose) {
-  global.mongoose = cached
+const cached = globalForMongoose.mongoose ?? {
+  conn: null,
+  promise: null,
+}
+
+if (!globalForMongoose.mongoose) {
+  globalForMongoose.mongoose = cached
 }
 
 async function connectDB() {
@@ -32,16 +39,14 @@ async function connectDB() {
       dbName: 'penyewaan_mobil',
     }
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose
-    })
+    cached.promise = mongoose.connect(mongoUri, opts)
   }
 
   try {
     cached.conn = await cached.promise
-  } catch (e) {
+  } catch (error) {
     cached.promise = null
-    throw e
+    throw error
   }
 
   return cached.conn

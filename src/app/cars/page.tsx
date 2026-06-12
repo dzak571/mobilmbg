@@ -37,26 +37,39 @@ export default function CarsPage() {
   const [filters, setFilters] = useState<FilterState>(defaultFilters)
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   const fetchCars = useCallback(async () => {
     setLoading(true)
-    try {
-      const params = new URLSearchParams()
-      params.set('page', String(page))
-      params.set('limit', '12')
-      if (filters.search) params.set('search', filters.search)
-      if (filters.brand) params.set('brand', filters.brand)
-      if (filters.transmission) params.set('transmission', filters.transmission)
-      if (filters.category) params.set('category', filters.category)
-      if (filters.minPrice) params.set('minPrice', filters.minPrice)
-      if (filters.maxPrice) params.set('maxPrice', filters.maxPrice)
-      if (filters.available) params.set('available', filters.available)
+    setError(null)
 
-      const res = await axios.get(`/api/cars?${params.toString()}`)
+    const params = new URLSearchParams()
+    params.set('page', String(page))
+    params.set('limit', '12')
+    if (filters.search) params.set('search', filters.search)
+    if (filters.brand) params.set('brand', filters.brand)
+    if (filters.transmission) params.set('transmission', filters.transmission)
+    if (filters.category) params.set('category', filters.category)
+    if (filters.minPrice) params.set('minPrice', filters.minPrice)
+    if (filters.maxPrice) params.set('maxPrice', filters.maxPrice)
+    if (filters.available) params.set('available', filters.available)
+
+    const url = `/api/cars?${params.toString()}`
+
+    try {
+      const res = await axios.get(url)
       setCars(res.data.data)
       setMeta(res.data.meta)
     } catch (err) {
-      console.error('Failed to fetch cars:', err)
+      // Retry sekali untuk kasus flaky network / timeout kecil
+      try {
+        const res = await axios.get(url)
+        setCars(res.data.data)
+        setMeta(res.data.meta)
+      } catch (err2) {
+        console.error('Failed to fetch cars:', err2)
+        setError('Gagal memuat armada. Coba lagi.')
+      }
     } finally {
       setLoading(false)
     }
@@ -99,7 +112,7 @@ export default function CarsPage() {
               Temukan Mobil <span className="gradient-text">Impian</span> Anda
             </h1>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              Pilih dari {meta.total}+ armada premium yang siap mengantarkan Anda ke tujuan.
+              Pilih dari koleksi armada premium yang siap mengantarkan Anda ke tujuan.
             </p>
           </motion.div>
         </div>
@@ -133,6 +146,22 @@ export default function CarsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {[...Array(6)].map((_, i) => <CardSkeleton key={i} />)}
               </div>
+            ) : error ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center py-20"
+              >
+                <div className="text-6xl mb-4">⚠️</div>
+                <h3 className="text-white font-bold text-xl mb-2">Armada tidak bisa dimuat</h3>
+                <p className="text-slate-400 text-sm mb-6">{error}</p>
+                <button
+                  onClick={fetchCars}
+                  className="btn-secondary text-sm py-2"
+                >
+                  Coba Lagi
+                </button>
+              </motion.div>
             ) : cars.length === 0 ? (
               <motion.div
                 initial={{ opacity: 0 }}

@@ -1,4 +1,4 @@
-export const APP_NAME = 'DriveEasy'
+export const APP_NAME = 'Deli Premier Car Rental'
 export const APP_TAGLINE = 'Rental Mobil Premium Indonesia'
 
 export const CAR_BRANDS = [

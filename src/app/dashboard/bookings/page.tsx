@@ -2,20 +2,15 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { FiCalendar, FiChevronDown } from 'react-icons/fi'
+import { FiCalendar, FiChevronDown, FiPhone, FiMapPin } from 'react-icons/fi'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import { IBooking } from '@/lib/types'
 import { formatCurrency, formatDate } from '@/utils/formatCurrency'
+import { statusConfig } from '@/utils/statusConfig'
 
-const statusConfig: Record<string, { label: string; color: string; next?: string[] }> = {
-  pending: { label: 'Menunggu', color: 'text-yellow-400 bg-yellow-400/10 border-yellow-400/20', next: ['confirmed', 'cancelled'] },
-  confirmed: { label: 'Dikonfirmasi', color: 'text-brand-400 bg-brand-400/10 border-brand-400/20', next: ['active', 'cancelled'] },
-  active: { label: 'Aktif', color: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20', next: ['completed'] },
-  completed: { label: 'Selesai', color: 'text-slate-400 bg-slate-400/10 border-slate-400/20', next: [] },
-  cancelled: { label: 'Dibatalkan', color: 'text-red-400 bg-red-400/10 border-red-400/20', next: [] },
-}
+
 
 export default function DashboardBookingsPage() {
   const [bookings, setBookings] = useState<IBooking[]>([])
@@ -90,7 +85,7 @@ export default function DashboardBookingsPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/8">
-                  {['Pelanggan', 'Mobil', 'Tanggal', 'Total', 'Status', 'Aksi'].map((h) => (
+                  {['Pelanggan', 'Mobil', 'Tanggal', 'Telepon & Alamat', 'Total', 'Status', 'Aksi'].map((h) => (
                     <th key={h} className="text-left px-4 py-4 text-slate-400 text-xs font-semibold uppercase tracking-wider first:pl-6 last:pr-6 last:text-right">
                       {h}
                     </th>
@@ -109,7 +104,7 @@ export default function DashboardBookingsPage() {
                       key={booking._id}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="hover:bg-white/2 transition-colors"
+                      className="hover:bg-white/[0.02] transition-colors"
                     >
                       <td className="pl-6 pr-4 py-4">
                         <p className="text-white font-semibold text-sm">{user?.name || '-'}</p>
@@ -125,6 +120,16 @@ export default function DashboardBookingsPage() {
                           {formatDate(booking.startDate)}
                         </div>
                         <p className="text-slate-500 text-xs ml-4">s/d {formatDate(booking.endDate)}</p>
+                      </td>
+                      <td className="px-4 py-4 max-w-[200px]">
+                        <div className="flex items-center gap-1.5 text-slate-300 text-xs mb-1">
+                          <FiPhone size={11} className="text-brand-400 flex-shrink-0" />
+                          <span>{booking.phoneNumber || '-'}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5 text-slate-400 text-xs">
+                          <FiMapPin size={11} className="text-amber-400 flex-shrink-0 mt-0.5" />
+                          <span className="line-clamp-2 leading-relaxed">{booking.deliveryAddress || '-'}</span>
+                        </div>
                       </td>
                       <td className="px-4 py-4">
                         <span className="text-white font-bold text-sm">{formatCurrency(booking.totalPrice)}</span>

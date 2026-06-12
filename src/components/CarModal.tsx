@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiX, FiSave, FiUpload } from 'react-icons/fi'
+import { FiX, FiSave } from 'react-icons/fi'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 import { ICar } from '@/lib/types'
@@ -25,12 +25,25 @@ export default function CarModal({ car, onClose, onSuccess }: CarModalProps) {
   const [form, setForm] = useState(car ? { ...car } : emptyForm)
   const [loading, setLoading] = useState(false)
   const [imageFile, setImageFile] = useState<File | null>(null)
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null)
   const isEdit = !!car
 
   useEffect(() => {
     setForm(car ? { ...car } : emptyForm)
     setImageFile(null)
+    setImagePreviewUrl(null)
   }, [car])
+
+  // Create and cleanup object URL for image preview to prevent memory leaks
+  useEffect(() => {
+    if (imageFile) {
+      const url = URL.createObjectURL(imageFile)
+      setImagePreviewUrl(url)
+      return () => URL.revokeObjectURL(url)
+    } else {
+      setImagePreviewUrl(null)
+    }
+  }, [imageFile])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -190,16 +203,12 @@ export default function CarModal({ car, onClose, onSuccess }: CarModalProps) {
                       {isEdit ? 'Opsional (untuk ganti gambar).' : 'Wajib untuk tambah mobil.'}
                     </p>
                     <div className="flex flex-col gap-2">
-                      {imageFile ? (
+                      {imagePreviewUrl ? (
                         <div className="mt-0 h-32 rounded-xl overflow-hidden border border-white/10">
                           <img
-                            src={URL.createObjectURL(imageFile)}
+                            src={imagePreviewUrl}
                             alt="Preview upload"
                             className="w-full h-full object-cover"
-                            onLoad={(e) => {
-                              // avoid lint for unused
-                              void e
-                            }}
                           />
                         </div>
                       ) : form.image ? (

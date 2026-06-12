@@ -105,7 +105,7 @@ export default function CarCard({ car, index = 0 }: CarCardProps) {
           <Link
             href={`/cars/${car._id}`}
             id={`car-detail-${car._id}`}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
+            className={`group/btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
               car.available
                 ? 'bg-brand-600 hover:bg-brand-500 text-white shadow-lg hover:shadow-brand-500/30'
                 : 'bg-white/5 text-slate-500 cursor-not-allowed'
@@ -114,7 +114,7 @@ export default function CarCard({ car, index = 0 }: CarCardProps) {
             {car.available ? (
               <>
                 Sewa
-                <FiArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                <FiArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
               </>
             ) : (
               'Tidak Tersedia'

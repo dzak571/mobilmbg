@@ -63,7 +63,7 @@ export default function HeroSection() {
       <div className="max-w-3xl">
           {/* Badge */}
           <motion.div
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 glass border border-brand-500/30 px-4 py-2 rounded-full mb-6"
@@ -77,7 +77,7 @@ export default function HeroSection() {
           {/* Headline */}
 
           <motion.h1
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-tight mb-6"
@@ -91,7 +91,7 @@ export default function HeroSection() {
           {/* Subheadline */}
 
           <motion.p
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-slate-300 text-lg sm:text-xl mb-8 leading-relaxed max-w-2xl"
@@ -103,7 +103,7 @@ export default function HeroSection() {
           {/* Badges */}
 
           <motion.div
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
             className="flex flex-wrap gap-3 mb-10"
@@ -122,7 +122,7 @@ export default function HeroSection() {
           {/* CTA Buttons */}
 
           <motion.div
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4"
@@ -147,7 +147,7 @@ export default function HeroSection() {
 
         {/* Stats row */}
         <motion.div
-          initial={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16"
