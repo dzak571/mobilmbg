@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiX, FiCopy, FiCheck, FiUploadCloud, FiClock } from 'react-icons/fi'
 import { formatCurrency } from '@/utils/formatCurrency'
 import toast from 'react-hot-toast'
+import axios from 'axios'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -54,35 +55,48 @@ export default function PaymentModal({
     if (selectedFile) {
       setFile(selectedFile)
       setPreviewUrl(URL.createObjectURL(selectedFile))
-      
-      // Jalankan animasi upload progress (simulasi)
-      setIsUploading(true)
-      setUploadProgress(0)
-      const interval = setInterval(() => {
-        setUploadProgress((prev) => {
-          if (prev >= 100) {
-            clearInterval(interval)
-            setIsUploading(false)
-            toast.success('Bukti pembayaran berhasil diunggah!')
-            return 100
-          }
-          return prev + 20
-        })
-      }, 150)
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!file) {
       toast.error('Silakan unggah bukti transfer terlebih dahulu!')
       return
     }
 
-    // Panggil callback agar status pemesanan berubah di tampilan (simulasi)
-    onConfirmSuccess(bookingId)
-    toast.success('Konfirmasi pembayaran terkirim! Admin akan memverifikasi secepatnya.')
-    onClose()
+    const formData = new FormData()
+    formData.append('paymentProof', file)
+
+    setIsUploading(true)
+    setUploadProgress(0)
+
+    try {
+      const res = await axios.post(`/api/bookings/${bookingId}/payment`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+        onUploadProgress: (progressEvent) => {
+          const percentCompleted = Math.round(
+            (progressEvent.loaded * 100) / (progressEvent.total || progressEvent.loaded)
+          )
+          setUploadProgress(percentCompleted)
+        },
+      })
+
+      if (res.data.success) {
+        toast.success('Bukti pembayaran berhasil diunggah! Admin akan memverifikasi secepatnya.')
+        onConfirmSuccess(bookingId)
+        onClose()
+      } else {
+        toast.error(res.data.message || 'Gagal mengupload bukti pembayaran')
+      }
+    } catch (err: any) {
+      console.error(err)
+      toast.error(err.response?.data?.message || 'Gagal mengupload bukti pembayaran')
+    } finally {
+      setIsUploading(false)
+    }
   }
 
   return (

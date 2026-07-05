@@ -36,6 +36,7 @@ export interface IBooking {
   notes?: string
   phoneNumber: string
   deliveryAddress: string
+  paymentProof?: string
   createdAt: string
   updatedAt: string
 }

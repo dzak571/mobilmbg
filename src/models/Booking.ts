@@ -10,6 +10,7 @@ export interface IBookingDocument extends Document {
   notes?: string
   phoneNumber: string
   deliveryAddress: string
+  paymentProof?: string
   createdAt: Date
   updatedAt: Date
 }
@@ -57,6 +58,10 @@ const BookingSchema = new Schema<IBookingDocument>(
       type: String,
       required: [true, 'Alamat pengantaran wajib diisi'],
       trim: true,
+    },
+    paymentProof: {
+      type: String,
+      default: '',
     },
   },
   {

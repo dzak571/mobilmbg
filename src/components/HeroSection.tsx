@@ -1,9 +1,11 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiArrowRight, FiStar, FiShield, FiClock } from 'react-icons/fi'
+import axios from 'axios'
 
 const stats = [
   { label: 'Armada Tersedia', value: '50+' },
@@ -19,6 +21,14 @@ const badges = [
 ]
 
 export default function HeroSection() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+
+  useEffect(() => {
+    axios.get('/api/auth/me')
+      .then(() => setIsLoggedIn(true))
+      .catch(() => setIsLoggedIn(false))
+  }, [])
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background image */}
@@ -135,13 +145,15 @@ export default function HeroSection() {
               Lihat Armada
               <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <Link
-              href="/register"
-              id="hero-cta-register"
-              className="btn-secondary flex items-center justify-center gap-2 text-base"
-            >
-              Daftar Gratis
-            </Link>
+            {!isLoggedIn && (
+              <Link
+                href="/register"
+                id="hero-cta-register"
+                className="btn-secondary flex items-center justify-center gap-2 text-base"
+              >
+                Daftar Gratis
+              </Link>
+            )}
           </motion.div>
         </div>
 

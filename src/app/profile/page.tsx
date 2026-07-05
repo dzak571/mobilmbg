@@ -10,7 +10,6 @@ import { FaCar } from 'react-icons/fa'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import LoadingSpinner from '@/components/LoadingSpinner'
-import PaymentModal from '@/components/PaymentModal'
 import { IUser, IBooking } from '@/lib/types'
 import { formatCurrency, formatDate } from '@/utils/formatCurrency'
 import { statusConfig } from '@/utils/statusConfig'
@@ -19,9 +18,6 @@ export default function ProfilePage() {
   const [user, setUser] = useState<IUser | null>(null)
   const [bookings, setBookings] = useState<IBooking[]>([])
   const [loading, setLoading] = useState(true)
-  const [selectedBooking, setSelectedBooking] = useState<IBooking | null>(null)
-  const [isPaymentOpen, setIsPaymentOpen] = useState(false)
-  const [paidBookings, setPaidBookings] = useState<string[]>([])
 
   useEffect(() => {
     const fetchData = async () => {
@@ -187,12 +183,9 @@ export default function ProfilePage() {
                 <div className="space-y-3">
                   {bookings.map((booking) => {
                     const car = booking.carId as unknown as { name?: string; brand?: string }
-                    const isPaid = paidBookings.includes(booking._id)
                     const sc = statusConfig[booking.status]
-                    const statusLabel = isPaid ? 'Menunggu Verifikasi' : sc?.label
-                    const statusColor = isPaid
-                      ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
-                      : sc?.color
+                    const statusLabel = sc?.label
+                    const statusColor = sc?.color
                     return (
                       <div key={booking._id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 glass rounded-2xl border border-white/5 gap-3">
                         <div className="flex items-center gap-3 min-w-0">
@@ -205,17 +198,7 @@ export default function ProfilePage() {
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 justify-end">
-                          {booking.status === 'pending' && !isPaid && (
-                            <button
-                              onClick={() => {
-                                setSelectedBooking(booking)
-                                setIsPaymentOpen(true)
-                              }}
-                              className="btn-gold text-[10px] py-1 px-2 rounded-lg font-bold"
-                            >
-                              Bayar
-                            </button>
-                          )}
+
                           <span className={`text-xs font-semibold px-2 py-0.5 rounded-lg border ${statusColor}`}>{statusLabel}</span>
                           <span className="text-white text-xs font-bold">{formatCurrency(booking.totalPrice)}</span>
                         </div>
@@ -245,22 +228,6 @@ export default function ProfilePage() {
       </div>
 
       <Footer />
-
-      {selectedBooking && (
-        <PaymentModal
-          isOpen={isPaymentOpen}
-          onClose={() => {
-            setIsPaymentOpen(false)
-            setSelectedBooking(null)
-          }}
-          bookingId={selectedBooking._id}
-          carName={(selectedBooking.carId as unknown as { name?: string }).name || 'Mobil'}
-          totalPrice={selectedBooking.totalPrice}
-          onConfirmSuccess={(id) => {
-            setPaidBookings((prev) => [...prev, id])
-          }}
-        />
-      )}
     </div>
   )
 }

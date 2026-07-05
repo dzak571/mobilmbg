@@ -17,6 +17,7 @@ export default function DashboardBookingsPage() {
   const [loading, setLoading] = useState(true)
   const [filterStatus, setFilterStatus] = useState('')
   const [updatingId, setUpdatingId] = useState<string | null>(null)
+  const [selectedProofUrl, setSelectedProofUrl] = useState<string | null>(null)
 
   const fetchBookings = useCallback(async () => {
     setLoading(true)
@@ -85,7 +86,7 @@ export default function DashboardBookingsPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/8">
-                  {['Pelanggan', 'Mobil', 'Tanggal', 'Telepon & Alamat', 'Total', 'Status', 'Aksi'].map((h) => (
+                  {['Pelanggan', 'Mobil', 'Tanggal', 'Telepon & Alamat', 'Total', 'Bukti Bayar', 'Status', 'Aksi'].map((h) => (
                     <th key={h} className="text-left px-4 py-4 text-slate-400 text-xs font-semibold uppercase tracking-wider first:pl-6 last:pr-6 last:text-right">
                       {h}
                     </th>
@@ -131,37 +132,65 @@ export default function DashboardBookingsPage() {
                           <span className="line-clamp-2 leading-relaxed">{booking.deliveryAddress || '-'}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <span className="text-white font-bold text-sm">{formatCurrency(booking.totalPrice)}</span>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-4 whitespace-nowrap">
+                        {booking.paymentProof ? (
+                          <div className="relative group cursor-pointer w-12 h-12 rounded-lg overflow-hidden border border-white/10"
+                               onClick={() => setSelectedProofUrl(booking.paymentProof || '')}>
+                            <img
+                              src={booking.paymentProof}
+                              alt="Bukti Transfer"
+                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                              <span className="text-[10px] text-white font-semibold">Lihat</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="text-slate-500 text-xs italic">Belum diunggah</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <span className={`inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-lg border ${sc?.color}`}>
                           {sc?.label}
                         </span>
                       </td>
-                      <td className="pr-6 pl-4 py-4 text-right">
-                        {nextStatuses.length > 0 && (
-                          <div className="relative inline-block">
-                            <select
+                      <td className="pr-6 pl-4 py-4 text-right whitespace-nowrap">
+                        <div className="flex items-center justify-end gap-2">
+                          {booking.status === 'pending' && booking.paymentProof && (
+                            <button
                               disabled={updatingId === booking._id}
-                              onChange={(e) => e.target.value && handleStatusChange(booking._id, e.target.value)}
-                              className="input-dark text-xs py-1.5 pr-7 appearance-none min-w-[130px] disabled:opacity-50"
-                              defaultValue=""
+                              onClick={() => handleStatusChange(booking._id, 'confirmed')}
+                              className="bg-brand-500 hover:bg-brand-600 text-slate-950 text-xs font-bold py-1.5 px-3 rounded-lg shadow transition-colors disabled:opacity-50"
                             >
-                              <option value="" disabled>Ubah Status</option>
-                              {nextStatuses.map((s) => (
-                                <option key={s} value={s}>{statusConfig[s]?.label}</option>
-                              ))}
-                            </select>
-                            {updatingId === booking._id ? (
-                              <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                                <LoadingSpinner size="sm" />
-                              </div>
-                            ) : (
-                              <FiChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" size={12} />
-                            )}
-                          </div>
-                        )}
+                              Konfirmasi
+                            </button>
+                          )}
+                          {nextStatuses.length > 0 && (
+                            <div className="relative inline-block">
+                              <select
+                                disabled={updatingId === booking._id}
+                                onChange={(e) => e.target.value && handleStatusChange(booking._id, e.target.value)}
+                                className="input-dark text-xs py-1.5 pr-7 appearance-none min-w-[130px] disabled:opacity-50"
+                                defaultValue=""
+                              >
+                                <option value="" disabled>Ubah Status</option>
+                                {nextStatuses.map((s) => (
+                                  <option key={s} value={s}>{statusConfig[s]?.label}</option>
+                                ))}
+                              </select>
+                              {updatingId === booking._id ? (
+                                <div className="absolute right-2 top-1/2 -translate-y-1/2">
+                                  <LoadingSpinner size="sm" />
+                                </div>
+                              ) : (
+                                <FiChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" size={12} />
+                              )}
+                            </div>
+                          )}
+                        </div>
                       </td>
                     </motion.tr>
                   )
@@ -171,6 +200,27 @@ export default function DashboardBookingsPage() {
           </div>
         )}
       </div>
+
+      {/* Modal Preview Bukti Bayar */}
+      {selectedProofUrl && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setSelectedProofUrl(null)}>
+          <div className="relative max-w-2xl max-h-[85vh] bg-navy-900 border border-white/15 rounded-3xl p-3 shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setSelectedProofUrl(null)}
+              className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-all"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </button>
+            <img
+              src={selectedProofUrl}
+              alt="Bukti Pembayaran Penuh"
+              className="max-w-full max-h-[80vh] rounded-2xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

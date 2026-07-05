@@ -14,6 +14,7 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: FiGrid },
   { href: '/dashboard/cars', label: 'Kelola Mobil', icon: FaCar },
   { href: '/dashboard/bookings', label: 'Kelola Booking', icon: FiCalendar },
+  { href: '/dashboard/pelanggan', label: 'Kelola Pelanggan', icon: FiUsers },
   { href: '/cars', label: 'Lihat Website', icon: FiList },
 ]
 
@@ -125,7 +126,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 lg:ml-64 flex flex-col">
+      <div className="flex-1 lg:ml-64 flex flex-col min-w-0">
         {/* Top bar */}
         <header className="glass-dark border-b border-white/8 px-4 sm:px-6 py-4 flex items-center gap-4 sticky top-0 z-20">
           <button

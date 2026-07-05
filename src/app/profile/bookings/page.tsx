@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { FiCalendar, FiClock, FiChevronDown, FiArrowLeft } from 'react-icons/fi'
@@ -10,34 +10,38 @@ import toast from 'react-hot-toast'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import LoadingSpinner from '@/components/LoadingSpinner'
-import PaymentModal from '@/components/PaymentModal'
 import { IBooking } from '@/lib/types'
 import { formatCurrency, formatDate } from '@/utils/formatCurrency'
 import { statusConfig } from '@/utils/statusConfig'
+import PaymentModal from '@/components/PaymentModal'
 
 export default function MyBookingsPage() {
   const [bookings, setBookings] = useState<IBooking[]>([])
   const [loading, setLoading] = useState(true)
   const [filterStatus, setFilterStatus] = useState('')
-  const [selectedBooking, setSelectedBooking] = useState<IBooking | null>(null)
   const [isPaymentOpen, setIsPaymentOpen] = useState(false)
-  const [paidBookings, setPaidBookings] = useState<string[]>([])
+  const [activeBooking, setActiveBooking] = useState<IBooking | null>(null)
+
+  const fetchBookings = useCallback(async () => {
+    try {
+      const params = new URLSearchParams({ limit: '50' })
+      if (filterStatus) params.set('status', filterStatus)
+      const res = await axios.get(`/api/bookings?${params}`)
+      setBookings(res.data.data || [])
+    } catch {
+      toast.error('Gagal memuat riwayat booking')
+    } finally {
+      setLoading(false)
+    }
+  }, [filterStatus])
 
   useEffect(() => {
-    const fetchBookings = async () => {
-      try {
-        const params = new URLSearchParams({ limit: '50' })
-        if (filterStatus) params.set('status', filterStatus)
-        const res = await axios.get(`/api/bookings?${params}`)
-        setBookings(res.data.data || [])
-      } catch {
-        toast.error('Gagal memuat riwayat booking')
-      } finally {
-        setLoading(false)
-      }
-    }
     fetchBookings()
-  }, [filterStatus])
+  }, [fetchBookings, filterStatus])
+
+  const handlePaymentSuccess = () => {
+    fetchBookings()
+  }
 
   return (
     <div className="min-h-screen bg-navy-950">
@@ -136,12 +140,9 @@ export default function MyBookingsPage() {
 
             {bookings.map((booking, i) => {
               const car = booking.carId as unknown as { name?: string; brand?: string; image?: string }
-              const isPaid = paidBookings.includes(booking._id)
               const sc = statusConfig[booking.status]
-              const statusLabel = isPaid ? 'Menunggu Verifikasi' : sc?.label
-              const statusColor = isPaid
-                ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
-                : sc?.color
+              const statusLabel = sc?.label
+              const statusColor = sc?.color
 
               return (
                 <motion.div
@@ -169,22 +170,33 @@ export default function MyBookingsPage() {
                         <span className="text-slate-500">–</span>
                         <span>{formatDate(booking.endDate)}</span>
                       </div>
-                      
-                      {booking.status === 'pending' && !isPaid && (
-                        <button
-                          onClick={() => {
-                            setSelectedBooking(booking)
-                            setIsPaymentOpen(true)
-                          }}
-                          className="btn-gold text-xs py-1 px-2.5 rounded-lg font-bold"
-                        >
-                          Bayar Sekarang
-                        </button>
+
+                      {booking.status === 'pending' && (
+                        <>
+                          {booking.paymentProof ? (
+                            <span className="text-xs font-semibold px-2.5 py-1 rounded-lg text-amber-400 bg-amber-400/10 border border-amber-400/20">
+                              Menunggu Verifikasi
+                            </span>
+                          ) : (
+                            <button
+                              onClick={() => {
+                                setActiveBooking(booking)
+                                setIsPaymentOpen(true)
+                              }}
+                              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 transition-colors shadow-sm"
+                            >
+                              Bayar / Unggah Bukti
+                            </button>
+                          )}
+                        </>
                       )}
 
-                      <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${statusColor}`}>
-                        {statusLabel}
-                      </span>
+                      {booking.status !== 'pending' && (
+                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${statusColor}`}>
+                          {statusLabel}
+                        </span>
+                      )}
+
                       <span className="text-white font-bold text-sm">
                         {formatCurrency(booking.totalPrice)}
                       </span>
@@ -207,19 +219,17 @@ export default function MyBookingsPage() {
 
       <Footer />
 
-      {selectedBooking && (
+      {activeBooking && (
         <PaymentModal
           isOpen={isPaymentOpen}
           onClose={() => {
             setIsPaymentOpen(false)
-            setSelectedBooking(null)
+            setActiveBooking(null)
           }}
-          bookingId={selectedBooking._id}
-          carName={(selectedBooking.carId as unknown as { name?: string }).name || 'Mobil'}
-          totalPrice={selectedBooking.totalPrice}
-          onConfirmSuccess={(id) => {
-            setPaidBookings((prev) => [...prev, id])
-          }}
+          bookingId={activeBooking._id}
+          carName={(activeBooking.carId as unknown as { name?: string })?.name || 'Mobil'}
+          totalPrice={activeBooking.totalPrice}
+          onConfirmSuccess={handlePaymentSuccess}
         />
       )}
     </div>

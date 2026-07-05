@@ -14,6 +14,7 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: FiGrid },
   { href: '/dashboard/cars', label: 'Kelola Mobil', icon: FaCar },
   { href: '/dashboard/bookings', label: 'Kelola Booking', icon: FiCalendar },
+  { href: '/dashboard/pelanggan', label: 'Kelola Pelanggan', icon: FiUsers },
   { href: '/cars', label: 'Lihat Website', icon: FiList },
 ]
 

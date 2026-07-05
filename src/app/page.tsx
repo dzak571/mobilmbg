@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar'
 import HeroSection from '@/components/HeroSection'
 import ContactSection from '@/components/ContactSection'
 import Footer from '@/components/Footer'
+import CTAButtons from '@/components/CTAButtons'
 import Link from 'next/link'
 import { FiArrowRight, FiCheckCircle, FiSearch, FiCalendar, FiKey } from 'react-icons/fi'
 
@@ -153,14 +154,7 @@ export default function HomePage() {
               <p className="text-slate-300 text-lg mb-8 max-w-xl mx-auto">
                 Ribuan armada premium menunggu Anda. Pesan sekarang dan dapatkan pengalaman rental mobil terbaik.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/cars" className="btn-gold flex items-center justify-center gap-2 text-base">
-                  Pesan Sekarang <FiArrowRight />
-                </Link>
-                <Link href="/register" className="btn-secondary flex items-center justify-center gap-2 text-base">
-                  Daftar Gratis
-                </Link>
-              </div>
+              <CTAButtons />
             </div>
           </div>
         </div>

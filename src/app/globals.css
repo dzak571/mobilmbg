@@ -255,5 +255,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 /* Prevent double icons and layout shifts in Firefox */
 input[type="date"] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
